@@ -1,0 +1,411 @@
+
+/* =================================
+   THE MOMENTS WE MISS
+   CINEMATIC 3D MOVIE DESIGN
+   Build: 2026-12-07.1
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090b12;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 30px;
+  background: #d7a879;
+  color: #17120e;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #f1c99f;
+  transform: scale(1.06);
+}
+
+#movie {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* TITLE SCREEN */
+
+#title-screen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, #4a3946, transparent 55%),
+    linear-gradient(135deg, #171b29, #08090e);
+}
+
+.title-content {
+  animation: fadeIn 2s ease;
+}
+
+.small-title {
+  letter-spacing: 5px;
+  color: #d7b28d;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.title-content h1 {
+  font-size: clamp(48px, 9vw, 100px);
+  font-family: Georgia, serif;
+  line-height: 1.05;
+  margin-bottom: 20px;
+  text-shadow: 0 5px 30px #000;
+}
+
+.subtitle {
+  color: #d5c6c0;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+/* MOVIE SCREEN */
+
+#movie-screen {
+  background: #171a24;
+  flex-direction: column;
+}
+
+#scene-background {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#34475d, #c18d78);
+  transition: background 1s;
+}
+
+#camera {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center;
+  transition: transform 1.5s ease;
+}
+
+#scene-art {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  perspective: 900px;
+}
+
+/* MAYA CHARACTER */
+
+.character {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 190px;
+  height: 360px;
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+}
+
+.maya-hair {
+  position: absolute;
+  width: 120px;
+  height: 135px;
+  background: #573522;
+  border-radius: 50% 50% 40% 40%;
+  top: 5px;
+  left: 35px;
+  box-shadow:
+    -12px 8px 0 #6a422b,
+    12px 10px 0 #442719,
+    0 -8px 0 #70452e;
+  z-index: 1;
+}
+
+.maya-head {
+  position: absolute;
+  width: 94px;
+  height: 115px;
+  background: #dba47e;
+  border-radius: 45% 45% 48% 48%;
+  top: 28px;
+  left: 48px;
+  z-index: 2;
+  box-shadow: inset -10px -5px 15px #a76d53;
+}
+
+.maya-eyes {
+  position: absolute;
+  top: 47px;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.maya-eyes span {
+  width: 9px;
+  height: 12px;
+  border-radius: 50%;
+  background: #302018;
+}
+
+.maya-mouth {
+  position: absolute;
+  top: 80px;
+  left: 42px;
+  width: 12px;
+  height: 5px;
+  border-bottom: 2px solid #783e39;
+  border-radius: 50%;
+}
+
+.maya-body {
+  position: absolute;
+  top: 135px;
+  left: 24px;
+  width: 142px;
+  height: 155px;
+  border-radius: 35px 35px 10px 10px;
+  background: #81738e;
+  box-shadow: inset -15px 0 20px #50445c;
+}
+
+.maya-arms {
+  position: absolute;
+  top: 155px;
+  left: 4px;
+  width: 30px;
+  height: 120px;
+  border-radius: 20px;
+  background: #dba47e;
+  box-shadow: 152px 0 0 #c58e6c;
+}
+
+.maya-legs {
+  position: absolute;
+  top: 275px;
+  left: 48px;
+  width: 35px;
+  height: 85px;
+  background: #303746;
+  border-radius: 10px;
+  box-shadow: 48px 0 0 #303746;
+}
+
+/* CHARACTER MOVEMENT */
+
+@keyframes characterEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes breathing {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+.character {
+  animation:
+    characterEnter 1.5s ease,
+    breathing 3s ease-in-out infinite;
+}
+
+/* SCENE LOCATION */
+
+#scene-location {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: white;
+  text-shadow: 0 2px 5px black;
+}
+
+/* DIALOGUE BOX */
+
+#dialogue-box {
+  min-height: 155px;
+  background: rgba(12, 13, 21, 0.96);
+  padding: 22px 30px;
+  border-top: 2px solid #9d806b;
+}
+
+#speaker {
+  color: #d7ad88;
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
+}
+
+#dialogue-text {
+  color: #eee7e2;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+#next-button {
+  padding: 10px 25px;
+}
+
+/* INTERACTIVE CHOICES */
+
+#choice-box {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 13, 0.93);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  gap: 25px;
+}
+
+#choice-box h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+#choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+#choice-buttons button {
+  max-width: 300px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* SCENE COUNTER */
+
+#scene-counter {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* ENDING CREDITS */
+
+#credits-screen {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle, #59434a, transparent 65%),
+    #090b12;
+}
+
+.credits-content {
+  animation: fadeIn 2s ease;
+}
+
+.credits-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 6vw, 65px);
+  margin-bottom: 15px;
+}
+
+.credits-content h2 {
+  color: #d7ad88;
+  font-size: 17px;
+  margin-top: 25px;
+  margin-bottom: 5px;
+}
+
+.credits-content p {
+  color: #ddd0ca;
+}
+
+/* FADE TRANSITIONS */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CINEMATIC CAMERA EFFECTS */
+
+.camera-zoom {
+  transform: scale(1.2);
+}
+
+.camera-wide {
+  transform: scale(1);
+}
+
+.camera-close {
+  transform: scale(1.5);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .character {
+    transform: translateX(-50%) scale(0.8);
+    transform-origin: bottom center;
+  }
+
+  #dialogue-box {
+    padding: 15px;
+  }
+
+  #choice-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #choice-buttons button {
+    max-width: 100%;
+    width: 100%;
+  }
+}
