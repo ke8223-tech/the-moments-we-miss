@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="build" content="2026-12-07.1">
+
+  <title>The Moments We Miss</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main id="movie">
+
+    <!-- OPENING TITLE -->
+    <section id="title-screen" class="screen active">
+      <div class="title-content">
+        <p class="small-title">AN INTERACTIVE ANIMATED FILM</p>
+        <h1>The Moments<br>We Miss</h1>
+        <p class="subtitle">Some feelings are harder to share.</p>
+        <button id="start-button">Start Movie</button>
+      </div>
+    </section>
+
+    <!-- MOVIE SCENE -->
+    <section id="movie-screen" class="screen">
+
+      <div id="scene-background">
+
+        <div id="camera">
+
+          <div id="scene-art">
+
+            <!-- MAYA CHARACTER -->
+            <div id="maya" class="character">
+              <div class="maya-hair"></div>
+              <div class="maya-head">
+                <div class="maya-eyes">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="maya-mouth"></div>
+              </div>
+              <div class="maya-body"></div>
+              <div class="maya-arms"></div>
+              <div class="maya-legs"></div>
+            </div>
+
+            <!-- OTHER CHARACTERS -->
+            <div id="other-character" class="character hidden">
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SCENE LOCATION -->
+        <div id="scene-location">MAYA'S BEDROOM</div>
+
+      </div>
+
+      <!-- DIALOGUE -->
+      <div id="dialogue-box">
+        <h2 id="speaker">Maya</h2>
+        <p id="dialogue-text"></p>
+        <button id="next-button">Continue</button>
+      </div>
+
+      <!-- DECISION BUTTONS -->
+      <div id="choice-box" class="hidden">
+        <h2 id="choice-question"></h2>
+        <div id="choice-buttons"></div>
+      </div>
+
+      <!-- SCENE COUNTER -->
+      <div id="scene-counter">Scene 1 / 5</div>
+
+    </section>
+
+    <!-- ENDING CREDITS -->
+    <section id="credits-screen" class="screen">
+      <div class="credits-content">
+        <h1>The Moments We Miss</h1>
+        <p>Every choice tells a story.</p>
+
+        <h2>Created By</h2>
+        <p>Your Name</p>
+
+        <h2>Characters</h2>
+        <p>Maya and Friends</p>
+
+        <h2>Thank You For Watching</h2>
+
+        <button id="restart-button">Watch Again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
